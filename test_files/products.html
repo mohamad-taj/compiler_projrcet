@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <title>Products</title>
+    <style>
+        .card {
+            padding: 12px;
+            border: 1px solid #ccc;
+            margin-bottom: 12px;
+        }
+        .product-img {
+            width: 180px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+<h1>Products</h1>
+<a th:href="@{/products/add}">Add Product</a>
+
+<div class="products-list">
+    <div class="card" th:each="product : ${products}">
+        <img class="product-img" th:src="@{${product.image}}" alt="Product Image" />
+        <h3 th:text="${product.name}">Product Name</h3>
+        <p class="price" th:text="${product.price}">0.0</p>
+        <p class="details" th:text="${product.details}">Product Details</p>
+        <a th:href="@{/products/{id}(id=${product.id})}">Details</a>
+    </div>
+</div>
+</body>
+</html>

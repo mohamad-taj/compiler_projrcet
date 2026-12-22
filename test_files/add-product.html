@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ar">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Add Product</title>
+    <style>
+        .form-box {
+            padding: 16px;
+            border: 1px solid #ccc;
+            max-width: 480px;
+        }
+        .field {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<h1>Add Product</h1>
+<a th:href="@{/products}">Back to Products</a>
+
+<form class="form-box" th:action="@{/products}" th:object="${product}" method="post">
+    <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" th:field="*{name}" required/>
+    </div>
+    <div class="field">
+        <label for="price">Price</label>
+        <input id="price" type="number" step="0.01" th:field="*{price}" required/>
+    </div>
+    <div class="field">
+        <label for="image">Image URL</label>
+        <input id="image" type="text" th:field="*{image}" required/>
+    </div>
+    <div class="field">
+        <label for="details">Details</label>
+        <textarea id="details" th:field="*{details}" required></textarea>
+    </div>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
